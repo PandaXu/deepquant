@@ -62,6 +62,7 @@ const App = {
           <div v-show="activeTab === 'strategy'" class="tab-content"><tab-strategy /></div>
           <div v-show="activeTab === 'log'" class="tab-content"><tab-log /></div>
           <div v-show="activeTab === 'settings'" class="tab-content"><tab-settings /></div>
+          <div v-show="activeTab === 'csi1000'" class="tab-content"><tab-csi1000 /></div>
         </div>
       </div>
 
@@ -81,6 +82,7 @@ const App = {
       { id: 'strategy', icon: '⚙️', label: '策略' },
       { id: 'log', icon: '📋', label: '日志' },
       { id: 'settings', icon: '🔧', label: '设置' },
+      { id: 'csi1000', icon: '📐', label: '中证1000' },
     ];
     const prefs = $loadUiPrefs();
     const activeTab = ref(prefs.activeTab || 'trading');
@@ -214,4 +216,5 @@ app.component('tab-data', TabData);
 app.component('tab-strategy', TabStrategy);
 app.component('tab-log', TabLog);
 app.component('tab-settings', TabSettings);
+app.component('tab-csi1000', TabCsi1000);
 app.mount('#app');
