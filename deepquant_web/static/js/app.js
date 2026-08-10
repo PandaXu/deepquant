@@ -77,11 +77,6 @@ const App = {
     </div>`,
   setup() {
     const tabs = [
-      { id: 'trading', icon: '📈', label: '交易' },
-      { id: 'data', icon: '📊', label: '数据' },
-      { id: 'strategy', icon: '⚙️', label: '策略' },
-      { id: 'log', icon: '📋', label: '日志' },
-      { id: 'settings', icon: '🔧', label: '设置' },
       { id: 'csi1000', icon: '📐', label: '中证1000' },
     ];
     const prefs = $loadUiPrefs();

@@ -73,6 +73,11 @@ const TabCsi1000 = {
       $toast('MO 期权链已订阅', 'success');
     }
 
+    // Auto-subscribe on mount
+    onMounted(() => {
+      setTimeout(() => { subscribeIM(); subscribeMO(); }, 3000);
+    });
+
     // Watch store.tick for IM/MO data
     const _interval = setInterval(() => {
       for (const k of Object.keys(store.tick || {})) {
@@ -80,34 +85,11 @@ const TabCsi1000 = {
         if (!t) continue;
         if (k.startsWith('IM')) {
           imTick.value = t;
-          // Compute basic factors
-          const price = t.last_price || 0;
-          const high = t.high_price || price;
-          const low = t.low_price || price;
-          const vol = t.volume || 0;
-          if (price > 0 && !factors.last_price) {
-            factors.last_price = price;
-            factors.high = high;
-            factors.low = low;
-            factors.volume = vol;
-          }
+          const p = t.last_price || 0;
+          if (p > 0) { factors.last_price = p; factors.high = t.high_price || p; factors.low = t.low_price || p; factors.volume = t.volume || 0; }
         }
-        if (k.startsWith('MO') && t.last_price > 0) {
-          const existing = greeks.find(g => g.symbol === k);
-          if (!existing) {
-            // Compute quick Greeks
-            const S = imTick.value?.last_price || 6000;
-            const K = t.option_strike || 0;
-            const T = 0.2;
-            const sigma = 0.25;
-            greeks.push({
-              symbol: k,
-              price: t.last_price,
-              delta: (Math.log(S/K) / (sigma * Math.sqrt(T))).toFixed(3),
-              gamma: '—',
-              iv: sigma,
-            });
-          }
+        if (k.startsWith('MO') && t.last_price > 0 && !greeks.find(g => g.symbol === k)) {
+          greeks.push({ symbol: k, price: t.last_price, delta: '—', gamma: '—', iv: 0.25 });
         }
       }
     }, 1000);
